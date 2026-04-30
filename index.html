@@ -18,19 +18,23 @@
     <!-- Background Elements -->
     <div class="bg-shape bg-shape-1"></div>
     <div class="bg-shape bg-shape-2"></div>
+    <div class="bg-shape bg-shape-3"></div>
 
     <div id="presentation">
         
         <!-- Slide 1: Title Slide -->
         <section class="slide title-slide">
             <div class="content-center text-center">
-                <div class="title-badge">GTU BE Sem-6 Computer Engineering</div>
-                <h1 class="gradient-text hero-title">Web Animations</h1>
-                <p class="subtitle">Bringing Life to the Web Interface</p>
-                <div class="presenter-info">
-                    <p class="name-highlight">[Your Name Here]</p>
-                    <p>Enrollment No: <strong>[Your Enrollment No.]</strong></p>
-                    <p class="subject-text">Subject: Web Programming</p>
+                <h1 class="gradient-text hero-title" style="margin-bottom: 60px;">Topic: Web Animations</h1>
+                <div style="display: flex; gap: 50px; justify-content: center; flex-wrap: wrap;">
+                    <div class="presenter-info" style="font-size: 1.5rem;">
+                        <p style="margin-bottom: 10px;">Name: <strong>Shyamal Kacha</strong></p>
+                        <p>Enrollment: <strong style="color: var(--primary-accent);">240283107021</strong></p>
+                    </div>
+                    <div class="presenter-info" style="font-size: 1.5rem;">
+                        <p style="margin-bottom: 10px;">Name: <strong>Karan Raval</strong></p>
+                        <p>Enrollment: <strong style="color: var(--primary-accent);">240283107018</strong></p>
+                    </div>
                 </div>
             </div>
         </section>
@@ -38,9 +42,9 @@
         <!-- Slide 2: Introduction -->
         <section class="slide">
             <h2 class="slide-title">Introduction</h2>
-            <div class="grid-layout">
+            <div class="split-layout">
                 <div class="text-content">
-                    <ul class="styled-list">
+                    <ul class="styled-list larger-text-list">
                         <li><strong>Web animations</strong> are visual effects applied to elements on a web page to create movement or state changes.</li>
                         <li>They transition an element from one CSS styling configuration to another over a specified time duration.</li>
                         <li>In modern web design, animations are no longer just "eye candy"; they are essential for intuitive and engaging user interfaces.</li>
@@ -151,26 +155,25 @@
             <div class="split-layout">
                 <div class="code-section">
 <pre><code class="language-css">/* The element to animate */
-.spinner {
-  width: 60px;
-  height: 60px;
-  border: 6px solid #1A2235;
-  border-top-color: #00E5FF;
-  border-radius: 50%;
+.shape {
+  width: 80px;
+  height: 80px;
+  background: #00F0FF;
+  border-radius: 16px;
   
   /* Applying the animation */
-  animation: spin 1s linear infinite;
+  animation: morphAndBounce 2s ease-in-out infinite alternate;
 }
 
 /* Defining the keyframes */
-@keyframes spin {
-  0% { transform: rotate(0deg); }
-  100% { transform: rotate(360deg); }
+@keyframes morphAndBounce {
+  0% { transform: translateY(40px) rotate(0deg); border-radius: 16px; background: #00F0FF; }
+  100% { transform: translateY(-40px) rotate(180deg) scale(1.2); border-radius: 50%; background: #FF0055; }
 }</code></pre>
                 </div>
                 <div class="demo-section flex-center">
                     <div class="demo-container">
-                        <div class="spinner"></div>
+                        <div class="shape"></div>
                         <p class="demo-caption">Live Example</p>
                     </div>
                 </div>
@@ -299,12 +302,6 @@
                 <div class="property-block">
                     <h4><code>transition-delay</code></h4>
                     <p>Specifies when the transition effect will start.</p>
-                </div>
-                
-                <div class="shorthand-tip mt-30">
-                    <strong>Shorthand Syntax:</strong><br>
-                    <code>transition: [property] [duration] [timing-function] [delay];</code><br>
-                    <small>Example: <code>transition: transform 0.3s ease-in-out 0.1s;</code></small>
                 </div>
             </div>
         </section>

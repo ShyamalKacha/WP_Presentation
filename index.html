@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Web Animations - Web Programming Presentation</title>
+    <!-- Modern Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Outfit:wght@300;400;600;800&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+    <!-- Syntax Highlighter for Code Blocks -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css">
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    
+    <!-- Background Elements -->
+    <div class="bg-shape bg-shape-1"></div>
+    <div class="bg-shape bg-shape-2"></div>
+
+    <div id="presentation">
+        
+        <!-- Slide 1: Title Slide -->
+        <section class="slide title-slide">
+            <div class="content-center text-center">
+                <div class="title-badge">GTU BE Sem-6 Computer Engineering</div>
+                <h1 class="gradient-text hero-title">Web Animations</h1>
+                <p class="subtitle">Bringing Life to the Web Interface</p>
+                <div class="presenter-info">
+                    <p class="name-highlight">[Your Name Here]</p>
+                    <p>Enrollment No: <strong>[Your Enrollment No.]</strong></p>
+                    <p class="subject-text">Subject: Web Programming</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 2: Introduction -->
+        <section class="slide">
+            <h2 class="slide-title">Introduction</h2>
+            <div class="grid-layout">
+                <div class="text-content">
+                    <ul class="styled-list">
+                        <li><strong>Web animations</strong> are visual effects applied to elements on a web page to create movement or state changes.</li>
+                        <li>They transition an element from one CSS styling configuration to another over a specified time duration.</li>
+                        <li>In modern web design, animations are no longer just "eye candy"; they are essential for intuitive and engaging user interfaces.</li>
+                        <li>Can be implemented using CSS, JavaScript, SVG, or WebGL.</li>
+                    </ul>
+                </div>
+                <div class="visual-content flex-center">
+                    <div class="intro-illustration">
+                        <div class="circle c1"></div>
+                        <div class="circle c2"></div>
+                        <div class="circle c3"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 3: Why Use Animations? -->
+        <section class="slide">
+            <h2 class="slide-title">Why Use Animations?</h2>
+            <div class="cards-layout">
+                <div class="card hover-float">
+                    <div class="card-icon">🎯</div>
+                    <h3>Guide Attention</h3>
+                    <p>Direct the user's eye to important elements, like calls to action, errors, or notifications.</p>
+                </div>
+                <div class="card hover-float" style="animation-delay: 0.1s">
+                    <div class="card-icon">🔄</div>
+                    <h3>Provide Feedback</h3>
+                    <p>Acknowledge user interactions visually (e.g., button clicks, form submissions, loading states).</p>
+                </div>
+                <div class="card hover-float" style="animation-delay: 0.2s">
+                    <div class="card-icon">✨</div>
+                    <h3>Enhance UX</h3>
+                    <p>Make interfaces feel smooth, responsive, and natural, reducing cognitive load.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 4: Basic Concept of Animation -->
+        <section class="slide">
+            <h2 class="slide-title">Basic Concept of Animation</h2>
+            <div class="concept-layout">
+                <ul class="large-list">
+                    <li><span class="highlight">State A to State B:</span> Changing properties (like color, size, position) over a specific duration.</li>
+                    <li><span class="highlight">Interpolation:</span> The browser natively calculates the intermediate frames between State A and State B.</li>
+                    <li><span class="highlight">Keyframes:</span> Explicitly defining intermediate states (waypoints) during the animation sequence.</li>
+                    <li><span class="highlight">Timing Functions:</span> Controlling the speed curve (e.g., linear, ease-in, ease-out, custom cubic-bezier).</li>
+                </ul>
+                <div class="timeline-visual">
+                    <div class="state state-a">State A</div>
+                    <div class="transition-arrow"><div class="arrow-line"></div><div class="arrow-head"></div><span class="time-label">Time & Interpolation</span></div>
+                    <div class="state state-b">State B</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 5: Types of Web Animations -->
+        <section class="slide">
+            <h2 class="slide-title">Types of Web Animations</h2>
+            <div class="timeline-grid">
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <h3>CSS Transitions</h3>
+                    <p>Simple interpolations between two states, usually triggered by user interaction like <code>:hover</code>.</p>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <h3>CSS Animations</h3>
+                    <p>Complex, multi-step animations using <code>@keyframes</code>. Can run automatically without interaction.</p>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <h3>JavaScript Animations</h3>
+                    <p>High control, complex logic, physics-based motion. Examples: GSAP, Three.js, Canvas APIs.</p>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Slide 6: CSS Animations -->
+        <section class="slide">
+            <h2 class="slide-title">CSS Animations</h2>
+            <div class="text-content mw-800">
+                <p class="text-large">CSS Animations allow for complex, multi-step sequences. They consist of two mandatory components:</p>
+                <div class="numbered-box">
+                    <div class="number">1</div>
+                    <div>
+                        <strong>Animation Properties:</strong><br>
+                        A style describing the CSS animation (properties like duration, delay, timing-function).
+                    </div>
+                </div>
+                <div class="numbered-box">
+                    <div class="number">2</div>
+                    <div>
+                        <strong>Keyframes (<code>@keyframes</code>):</strong><br>
+                        Rules that indicate the start and end states of the animation's style, as well as possible intermediate waypoints.
+                    </div>
+                </div>
+                <div class="highlight-box mt-30">
+                    <strong>💡 Key advantage:</strong> Performant and hardware-accelerated by the browser without needing external libraries.
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 7: CSS Animation Example -->
+        <section class="slide">
+            <h2 class="slide-title">CSS Animation Example</h2>
+            <div class="split-layout">
+                <div class="code-section">
+<pre><code class="language-css">/* The element to animate */
+.spinner {
+  width: 60px;
+  height: 60px;
+  border: 6px solid #1A2235;
+  border-top-color: #00E5FF;
+  border-radius: 50%;
+  
+  /* Applying the animation */
+  animation: spin 1s linear infinite;
+}
+
+/* Defining the keyframes */
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}</code></pre>
+                </div>
+                <div class="demo-section flex-center">
+                    <div class="demo-container">
+                        <div class="spinner"></div>
+                        <p class="demo-caption">Live Example</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 8: CSS Animation Properties -->
+        <section class="slide">
+            <h2 class="slide-title">CSS Animation Properties</h2>
+            <div class="table-container">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Property</th>
+                            <th>Description</th>
+                            <th>Example Values</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><code>animation-name</code></td>
+                            <td>Specifies the name of the @keyframes rule.</td>
+                            <td><code>spin</code>, <code>bounce</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>animation-duration</code></td>
+                            <td>How long one cycle takes.</td>
+                            <td><code>2s</code>, <code>500ms</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>animation-timing-function</code></td>
+                            <td>The speed curve of the animation.</td>
+                            <td><code>linear</code>, <code>ease-in-out</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>animation-delay</code></td>
+                            <td>Delay before the animation starts.</td>
+                            <td><code>1s</code>, <code>-0.5s</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>animation-iteration-count</code></td>
+                            <td>Number of times it plays.</td>
+                            <td><code>3</code>, <code>infinite</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>animation-direction</code></td>
+                            <td>Direction of playback.</td>
+                            <td><code>normal</code>, <code>alternate</code></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Slide 9: CSS Transitions -->
+        <section class="slide">
+            <h2 class="slide-title">CSS Transitions</h2>
+            <div class="grid-layout">
+                <div class="text-content">
+                    <p class="text-large">CSS Transitions provide a way to control animation speed when changing CSS properties.</p>
+                    <ul class="styled-list">
+                        <li>Instead of having property changes take effect immediately, you can cause the changes in a property to take place over a period of time.</li>
+                        <li>Usually driven by state changes triggered by user interaction (pseudo-classes like <code>:hover</code>, <code>:focus</code>, <code>:active</code>).</li>
+                        <li>Simpler to write than full <code>@keyframes</code> animations.</li>
+                        <li>Interpolates from an initial state to a final state implicitly.</li>
+                    </ul>
+                </div>
+                <div class="visual-content flex-center">
+                    <div class="transition-diagram">
+                        <div class="td-box before">Base State</div>
+                        <div class="td-arrow">hover -></div>
+                        <div class="td-box after">Hover State</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 10: CSS Transition Example -->
+        <section class="slide">
+            <h2 class="slide-title">CSS Transition Example</h2>
+            <div class="split-layout">
+                <div class="code-section">
+<pre><code class="language-css">/* Initial State */
+.btn {
+  background: #1A2235;
+  color: white;
+  padding: 15px 30px;
+  border-radius: 8px;
+  /* Define transition behavior */
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  cursor: pointer;
+}
+
+/* Final State on Hover */
+.btn:hover {
+  background: #B400FB;
+  transform: translateY(-8px) scale(1.05);
+  box-shadow: 0 10px 20px rgba(180, 0, 251, 0.4);
+}</code></pre>
+                </div>
+                <div class="demo-section flex-center">
+                    <div class="demo-container">
+                        <button class="demo-btn">Hover Me!</button>
+                        <p class="demo-caption mt-20">Live Example</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 11: Transition Properties -->
+        <section class="slide">
+            <h2 class="slide-title">Transition Properties</h2>
+            <div class="mw-800">
+                <div class="property-block">
+                    <h4><code>transition-property</code></h4>
+                    <p>Specifies the name of the CSS property the transition effect is for (e.g., <code>background-color</code>, <code>transform</code>, <code>all</code>).</p>
+                </div>
+                <div class="property-block">
+                    <h4><code>transition-duration</code></h4>
+                    <p>Specifies how many seconds or milliseconds a transition effect takes to complete.</p>
+                </div>
+                <div class="property-block">
+                    <h4><code>transition-timing-function</code></h4>
+                    <p>Specifies the speed curve of the transition effect (e.g., <code>ease</code>, <code>linear</code>, <code>cubic-bezier</code>).</p>
+                </div>
+                <div class="property-block">
+                    <h4><code>transition-delay</code></h4>
+                    <p>Specifies when the transition effect will start.</p>
+                </div>
+                
+                <div class="shorthand-tip mt-30">
+                    <strong>Shorthand Syntax:</strong><br>
+                    <code>transition: [property] [duration] [timing-function] [delay];</code><br>
+                    <small>Example: <code>transition: transform 0.3s ease-in-out 0.1s;</code></small>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 12: Benefits of Web Animations -->
+        <section class="slide">
+            <h2 class="slide-title">Benefits of Web Animations</h2>
+            <div class="cards-layout benefits-cards">
+                <div class="card check-card">
+                    <div class="check-icon">✓</div>
+                    <div>
+                        <h3>Visual Hierarchy</h3>
+                        <p>Helps users understand relationships between elements.</p>
+                    </div>
+                </div>
+                <div class="card check-card">
+                    <div class="check-icon">✓</div>
+                    <div>
+                        <h3>Perceived Performance</h3>
+                        <p>Skeleton screens and loaders make wait times feel shorter.</p>
+                    </div>
+                </div>
+                <div class="card check-card">
+                    <div class="check-icon">✓</div>
+                    <div>
+                        <h3>Brand Identity</h3>
+                        <p>Custom motion design sets a product apart giving it character.</p>
+                    </div>
+                </div>
+                <div class="card check-card">
+                    <div class="check-icon">✓</div>
+                    <div>
+                        <h3>Context Switching</h3>
+                        <p>Smooth transitions between views prevent disorientation.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 13: Disadvantages & Risks -->
+        <section class="slide">
+            <h2 class="slide-title">Disadvantages & Risks</h2>
+            <div class="grid-layout">
+                <div class="text-content">
+                    <ul class="styled-list risk-list">
+                        <li><strong>Performance Bottlenecks:</strong> Animating properties that trigger layout or paint (like <code>width</code>, <code>top</code>, <code>margin</code>) can cause lag and battery drain.</li>
+                        <li><strong>Distraction:</strong> Too much motion can overwhelm users and distract from core content.</li>
+                        <li><strong>Accessibility Issues:</strong> Motion can cause dizziness or nausea for users with vestibular disorders.</li>
+                        <li><strong>Development Time:</strong> Complex animations require more time to design, implement, and debug across browsers.</li>
+                    </ul>
+                </div>
+                <div class="visual-content flex-center">
+                    <div class="warning-container">
+                        <div class="warning-icon pulse-warning">⚠️</div>
+                        <div class="warning-text">Animate Responsibly</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 14: Best Practices -->
+        <section class="slide">
+            <h2 class="slide-title">Best Practices</h2>
+            <div class="best-practices-container">
+                <div class="bp-item">
+                    <div class="bp-number">01</div>
+                    <div class="bp-content">
+                        <h3>Performance First</h3>
+                        <p>Stick to animating <strong><code>transform</code></strong> (translate, scale, rotate) and <strong><code>opacity</code></strong>. These properties are handled directly by the GPU, ensuring smooth 60fps animations.</p>
+                    </div>
+                </div>
+                <div class="bp-item">
+                    <div class="bp-number">02</div>
+                    <div class="bp-content">
+                        <h3>Keep it Quick</h3>
+                        <p>UI animations should generally be fast (100ms - 300ms). Don't make users wait for an animation to finish before they can interact.</p>
+                    </div>
+                </div>
+                <div class="bp-item">
+                    <div class="bp-number">03</div>
+                    <div class="bp-content">
+                        <h3>Respect User Preferences</h3>
+                        <p>Use the <code>@media (prefers-reduced-motion: reduce)</code> query to disable or simplify animations for users who prefer less motion.</p>
+                    </div>
+                </div>
+                <div class="bp-item">
+                    <div class="bp-number">04</div>
+                    <div class="bp-content">
+                        <h3>Purposeful Motion</h3>
+                        <p>Don't animate just for the sake of it. Every animation should serve a clear purpose, such as drawing attention or explaining a state change.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 15: Thank You -->
+        <section class="slide title-slide">
+            <div class="content-center text-center">
+                <h1 class="gradient-text hero-title" style="font-size: 8rem;">Thank You</h1>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- Controls & Progress -->
+    <div class="presentation-footer">
+        <div class="controls-hint">
+            Use <kbd>&larr;</kbd> <kbd>&rarr;</kbd> or <kbd>Space</kbd> to navigate
+        </div>
+        <div class="progress-container">
+            <div class="progress-bar-fill"></div>
+        </div>
+        <div class="slide-counter">1 / 15</div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
